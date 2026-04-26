@@ -1,0 +1,38 @@
+{
+  "apps": [
+    {
+      "name": "video-chat-api",
+      "script": "npm",
+      "args": "run dev",
+      "cwd": "/root/video-chat-app/server",
+      "instances": 1,
+      "exec_mode": "fork",
+      "autorestart": true,
+      "watch": false,
+      "max_memory_restart": "500M",
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 9091
+      },
+      "error_file": "/root/video-chat-app/logs/error.log",
+      "out_file": "/root/video-chat-app/logs/out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss",
+      "merge_logs": true,
+      "log_file_size": "10M",
+      "log_file_count": 10
+    }
+  ],
+  "deploy": {
+    "production": {
+      "user": "root",
+      "host": ["YOUR_ECS_PUBLIC_IP"],
+      "ref": "origin/main",
+      "repo": "git@github.com:your-username/video-chat-app.git",
+      "path": "/root/video-chat-app",
+      "post-deploy": "cd server && pnpm install && pm2 restart ecosystem.config.js --env production",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
